@@ -1,0 +1,67 @@
+===================================================================
+ Guia Rápido: Ativando o Ambiente de Desenvolvimento RFID (PostgreSQL + API)
+===================================================================
+
+Este guia serve como um checklist para reativar seu ambiente de desenvolvimento local antes de começar a enviar dados do ESP32.
+
+---
+### Parte 1: Verificando se o Banco de Dados (PostgreSQL) está no ar
+---
+
+O banco de dados precisa estar rodando em segundo plano para que a API consiga se conectar. Geralmente, ele inicia junto com o Windows, mas é sempre bom verificar.
+
+1. **Abra o pgAdmin:**
+   - Procure por "pgAdmin" no menu Iniciar e abra-o.
+   - Se ele conseguir se conectar ao seu servidor local (PostgreSQL 15, 17, etc.) sem erros, significa que o banco de dados já está ativo e pronto. Você não precisa fazer mais nada nesta parte.
+
+2. **(Se o pgAdmin não conectar) Como iniciar o serviço manualmente:**
+   - Pressione `Win + R`, digite `services.msc` e tecle Enter.
+   - Na lista de serviços, procure por um nome como `postgresql-x64-17` (a versão pode mudar).
+   - Verifique se o "Status" está "Em Execução".
+   - Se não estiver, clique com o botão direito sobre ele e selecione "Iniciar".
+
+
+---
+### Parte 2: Ativando a API (Via PowerShell)
+---
+
+Estes são os comandos que você precisa executar no terminal para ligar sua API.
+
+1. **Abra o PowerShell no VS Code:**
+   - Abra a pasta do seu projeto (ex: `api_rfid`) no Visual Studio Code.
+   - Abra um novo terminal integrado (atalho: `Ctrl + '` ou pelo menu "Terminal" > "Novo Terminal").
+
+2. **Navegue até a Pasta do Projeto (se necessário):**
+   - O terminal do VS Code geralmente já abre na pasta certa. Caso contrário, use o comando `cd` para navegar.
+   - Exemplo:
+     cd C:\Users\Danil\EMBARCATECH\fase_3\api_rfid
+
+3. **Ative o Ambiente Virtual (`venv`):**
+   - Este é o passo mais importante para carregar as bibliotecas (FastAPI, psycopg2, etc.).
+   - Digite o comando:
+     .\venv\Scripts\activate
+
+   - Você saberá que funcionou quando o nome `(venv)` aparecer no início da linha do terminal.
+
+4. **Inicie o Servidor da API (Uvicorn):**
+   - Com o ambiente ativo, execute o comando para ligar o servidor.
+   - Digite o comando:
+     uvicorn main:app --reload
+
+   - Se tudo der certo, você verá a mensagem "Uvicorn running on http://127.0.0.1:8000".
+
+
+---
+### Resumo do Fluxo
+---
+
+1.  Verificar se o PostgreSQL está rodando (usando o pgAdmin).
+2.  Abrir o terminal na pasta do projeto.
+3.  Ativar o venv: `.\venv\Scripts\activate`
+4.  Ligar a API: `uvicorn main:app --reload`
+
+Agora, sua API está online e esperando receber dados do ESP32 no endereço da sua máquina (ex: http://192.168.1.10:8000/leitura).
+
+Você também pode testar a API pelo navegador no endereço: http://127.0.0.1:8000/docs
+
+Para desligar a API, basta pressionar `CTRL + C` no terminal.

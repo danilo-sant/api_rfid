@@ -48,9 +48,19 @@ Esta é a "chave" que sua API usará para se conectar ao banco. É aqui que reso
 Antes de enviar seu código para a Render, precisamos prepará-lo para um ambiente de produção.
 
 1. Gerenciar Dependências com requirements.txt
-   1. No terminal do seu projeto, com o ambiente virtual ativo, instale o Gunicorn, um servidor de produção robusto: pip install gunicorn
-   2. Gere (ou atualize) seu arquivo requirements.txt no terminal do seu projeto, com o ambiente virtual ativo. Este arquivo informa à Render todas as bibliotecas que seu projeto necessita: pip freeze > requirements.txt
-2. Usar Variáveis de Ambiente para as Credenciais
+   1. No terminal do seu projeto, com o ambiente virtual ativo, instale o Gunicorn, um servidor de produção robusto: 
+
+```
+pip install gunicorn
+```
+
+   2. Gere (ou atualize) seu arquivo requirements.txt no terminal do seu projeto, com o ambiente virtual ativo. Este arquivo informa à Render todas as bibliotecas que seu projeto necessita:
+
+```
+pip freeze > requirements.txt
+```
+
+1. Usar Variáveis de Ambiente para as Credenciais
 Nunca coloque senhas ou chaves diretamente no código. Vamos modificá-lo para ler a URL do banco de dados de forma segura.
 * No seu arquivo main.py, substitua a parte da conexão por:
 

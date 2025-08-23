@@ -22,22 +22,22 @@ Dispositivo IoT (Hardware) -> Rede Wi-Fi -> API (Aplicação na Nuvem) -> Banco 
 
 # 3. Componentes e Tecnologias Utilizadas
 A implementação do projeto envolveu uma variedade de ferramentas, linguagens e serviços de software e hardware.
-3.1. Hardware
+1. Hardware
     * Microcontrolador: ESP32 DEVKIT V1, escolhido por sua conectividade Wi-Fi nativa, bom poder de processamento e baixo custo.
     * Leitor RFID: Antena da marca Viaonda com comunicação via protocolo Wiegand (pinos D0 e D1).
     * Componentes Adicionais: Placa de circuito com LEDs de status (verde para sucesso, vermelho para erro).
 
-3.2. Linguagens de Programação
+2. Linguagens de Programação
     * C++ (com Framework Arduino): Utilizada para a programação do firmware do ESP32. Responsável pela lógica de leitura do sensor, conexão Wi-Fi e comunicação com a API.
     * Python 3: Utilizada para o desenvolvimento da API de back-end, escolhida pela sua simplicidade, ecossistema robusto e pelo framework FastAPI.
 
-3.3. Software e Ferramentas de Desenvolvimento
+3. Software e Ferramentas de Desenvolvimento
     * Visual Studio Code (VS Code): Editor de código principal, utilizado tanto para o desenvolvimento do firmware (com a extensão PlatformIO) quanto para a API em Python.
     * Arduino IDE: Alternativa para a programação do ESP32, utilizada para a validação do código .ino.
     * Git e GitHub: Sistema de controle de versão para o código da API, essencial para o deploy automatizado.
     * PowerShell / Terminal: Interface de linha de comando para gerenciamento de ambientes virtuais Python, pacotes e comandos Git.
 
-3.4. Infraestrutura em Nuvem
+4. Infraestrutura em Nuvem
     * Render (PaaS - Plataforma como Serviço):
     * Função: Hospedagem da API em Python/FastAPI.
     * Detalhes: A Render foi conectada ao repositório do GitHub para realizar o deploy contínuo e automatizado. Ela gerencia o servidor, a execução do código, a exposição da API a uma URL pública e a configuração de variáveis de ambiente seguras.
@@ -45,7 +45,7 @@ A implementação do projeto envolveu uma variedade de ferramentas, linguagens e
     * Função: Hospedagem do banco de dados PostgreSQL.
     * Detalhes: O Supabase proveu uma instância PostgreSQL gerenciada, segura e escalável. Foi utilizado para criar a tabela leituras_rfid e nos forneceu a URL de conexão direta utilizada pela API para armazenar os dados.
 
-3.5. Bibliotecas e Frameworks Chave
+5. Bibliotecas e Frameworks Chave
 * Para a API (Python):
     * FastAPI: Framework web de alta performance para a construção da API.
     * Uvicorn: Servidor ASGI utilizado para rodar a API em ambiente de desenvolvimento.

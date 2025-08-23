@@ -1,5 +1,5 @@
 ===================================================================
- Guia Rápido: Ativando o Ambiente de Desenvolvimento RFID (PostgreSQL + API)
+ Guia Rápido: Ativando o Ambiente de Desenvolvimento RFID (PostgreSQL + API) para rodar localmente
 ===================================================================
 
 Este guia serve como um checklist para reativar seu ambiente de desenvolvimento local antes de começar a enviar dados do ESP32.
